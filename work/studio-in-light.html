@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light While I&rsquo;m Away — Haley Noh</title>
+  <meta name="description" content="A 45-second time-lapse of one day of sunlight in my NYC studio apartment, seen as a cutaway diorama. Every frame is rendered by a ray tracer I wrote.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__inner">
+        <a class="nav__brand" href="../index.html">Haley Noh</a>
+        <div class="nav__right">
+          <div class="nav__links">
+          <a href="../index.html">Home</a>
+          <a class="is-active" href="../work.html">Work</a>
+          <a href="../research.html">Research</a>
+          </div>
+          <a class="nav__cta" href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="cs-hero">
+      <a class="cs-back" href="../work.html#making">&larr; All work</a>
+      <div class="cs-hero__kicker">
+        <span class="tag">Columbia</span>
+        <span class="eyebrow eyebrow--accent">Creative project</span>
+        <span class="eyebrow">Computer graphics · 2026</span>
+      </div>
+      <h1 class="cs-hero__title">Light While I&rsquo;m <em>Away</em></h1>
+      <p class="cs-hero__sub">A 45-second time-lapse of my NYC studio apartment, seen as a cutaway diorama: one day of sunlight, and the traces of my routine passing through a room I rebuilt from photos. Every frame is rendered by my own ray tracer.</p>
+        <div class="cs-links"><a class="btn" href="https://youtu.be/S5fz1WVPvOw" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div>
+    </header>
+
+    <div class="cs-cover">
+      <div class="cs-cover__frame cs-cover__frame--video">
+        
+        <button class="yt-lite" data-yt="S5fz1WVPvOw" aria-label="Play video"><img src="https://i.ytimg.com/vi/S5fz1WVPvOw/maxresdefault.jpg" alt="Video thumbnail" loading="lazy"><span class="yt-lite__btn" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <div class="glance">
+      <div class="glance__grid">
+          <div class="glance__cell"><div class="glance__k">Role</div><div class="glance__v"><span>Solo project</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Context</div><div class="glance__v"><span>Computer graphics final project</span><span>Columbia University</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Timeline</div><div class="glance__v"><span>2026</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Built with</div><div class="glance__v"><span>My own ray tracer, BVH,</span><span>Catmull-Clark, ffmpeg</span></div></div>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <aside class="cs-toc" aria-label="On this page">
+        <div class="cs-toc__label">On this page</div>
+        <nav>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#concept">Concept</a></li>
+            <li><a href="#build">How I built it</a></li>
+            <li><a href="#extensions">Beyond the assignments</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <article>
+
+        <section class="cs-section" id="overview">
+          <div class="cs-section__num">01</div>
+          <h2 class="cs-section__title">Overview</h2>
+          <p class="cs-lead">One day of sunlight in my studio apartment, rendered ray by ray.</p>
+          <p class="cs-p"><em>Light While I&rsquo;m Away</em> is a 45-second time-lapse of my New York studio, shown as a cutaway diorama. It follows a single day of sunlight, along with the traces of my routine, through a room I rebuilt from photos of my apartment.</p>
+          <p class="cs-p">It&rsquo;s a creative piece built on technical computer graphics: every frame is rendered by a ray tracer I wrote over the semester, then extended for this project.</p>
+        </section>
+
+        <section class="cs-section" id="concept">
+          <div class="cs-section__num">02</div>
+          <h2 class="cs-section__title">Concept</h2>
+          <p class="cs-p">My creative practice centers on <strong>home as identity</strong>. This piece is inspired by the Korean artist <strong>Do Ho Suh</strong>, who rebuilds the homes he has lived in as life-size fabric replicas.</p>
+          <p class="cs-p">Instead of fabric, I rebuilt my room in code and let light tell the story. The animation lingers on the hours I&rsquo;m home and fast-forwards through the afternoon while I&rsquo;m away, so the room keeps living without me.</p>
+        </section>
+
+        <section class="cs-section" id="build">
+          <div class="cs-section__num">03</div>
+          <h2 class="cs-section__title">How I built it</h2>
+          <div class="stats">
+            <div class="stat"><div class="stat__v">93s &rarr; 2s</div><div class="stat__l">test render time after adding a bounding volume hierarchy</div></div>
+            <div class="stat"><div class="stat__v">45s</div><div class="stat__l">time-lapse covering one full day</div></div>
+            <div class="stat"><div class="stat__v">100%</div><div class="stat__l">of frames rendered by my own ray tracer</div></div>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="step__n">01</div><div class="step__t">Ray tracing &amp; shading</div><div class="step__d">Rays are cast from the camera and intersected with the scene, then shaded with Blinn-Phong. Shadow rays cut the window-shaped patches of sun, and recursive rays create reflections in the vanity mirror and steel appliances.</div></div>
+            <div class="step"><div class="step__n">02</div><div class="step__t">Acceleration</div><div class="step__d">An axis-aligned bounding box tree (BVH) speeds up ray&ndash;box and ray&ndash;triangle tests on the furniture meshes, cutting a test render from over 93 seconds to about 2.</div></div>
+            <div class="step"><div class="step__n">03</div><div class="step__t">Modeling in code</div><div class="step__d">Every object is built from shape helpers: boxes, rounded boxes, cylinders and rods. Rounded boxes get soft edges from Catmull-Clark subdivision and smooth shading from per-vertex normals.</div></div>
+            <div class="step"><div class="step__n">04</div><div class="step__t">Animating the day</div><div class="step__d">Catmull-Rom interpolation blends lighting keyframes (sun angle and color, ambient light, sky color) and paces the timing across the day.</div></div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="extensions">
+          <div class="cs-section__num">04</div>
+          <h2 class="cs-section__title">Beyond the assignments</h2>
+          <p class="cs-p">With AI assistance, I designed each piece of furniture and placed it from photos of my apartment, refining the layout through test renders. I also extended the renderer with:</p>
+          <ul class="cs-list">
+            <li>Invisible walls that still cast shadows, as my real room would</li>
+            <li>Glowing materials for a miniature sun and the lamps</li>
+            <li>Light falloff and tone mapping</li>
+            <li>An hourly schedule for which objects appear, tracing my routine</li>
+            <li>A pipeline that renders every frame and stitches them into video with ffmpeg</li>
+          </ul>
+        </section>
+
+      </article>
+    </div>
+
+    <div class="cs-next">
+      <a class="cs-next__link" href="mastery-learning.html">
+        <div>
+          <div class="cs-next__k">Next case study · 01</div>
+          <div class="cs-next__t">Simulating learners&rsquo; <em>task-selection</em> strategies in mastery learning</div>
+        </div>
+        <span class="cs-next__arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__title">Haley <em>Noh</em></div>
+        <a class="footer__email" href="mailto:hhn2113@columbia.edu">hhn2113@columbia.edu</a>
+        <div class="footer__links">
+          <a href="https://www.linkedin.com/in/haley-noh/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="../js/site.js"></script>
+</body>
+</html>

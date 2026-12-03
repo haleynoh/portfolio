@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How temporal feedback shapes the experience of system delays — Haley Noh</title>
+  <meta name="description" content="Should a loading screen show a countdown, a count-up, or nothing? A 425-person experiment. I coded the qualitative data and made two of the paper&#x27;s figures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__inner">
+        <a class="nav__brand" href="../index.html">Haley Noh</a>
+        <div class="nav__right">
+          <div class="nav__links">
+          <a href="../index.html">Home</a>
+          <a class="is-active" href="../work.html">Work</a>
+          <a href="../research.html">Research</a>
+          </div>
+          <a class="nav__cta" href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="cs-hero">
+      <a class="cs-back" href="../work.html">&larr; All work</a>
+      <div class="cs-hero__kicker">
+        <span class="tag">CHI '26</span>
+        <span class="eyebrow eyebrow--accent">Case study 03</span>
+        <span class="eyebrow">UX Research · Experiment · 2025–26</span>
+      </div>
+      <h1 class="cs-hero__title">How <em>temporal feedback</em> shapes the experience of system delays</h1>
+      <p class="cs-hero__sub">Every system makes people wait sometimes. This experiment with 425 participants tested whether a countdown, a count-up, or no timer changes how a wait feels, and how well people perform afterward. I coded the qualitative data, made two of the paper&rsquo;s figures, and helped refine its visualizations and manuscript.</p>
+        <div class="cs-links"><a class="btn" href="https://doi.org/10.1145/3772318.3790475" target="_blank" rel="noopener">View the paper &rarr;</a></div>
+    </header>
+
+    <div class="cs-cover">
+      <div class="cs-cover__frame">
+        <img src="../images/cases/wait-cover.jpg" alt="" onerror="this.remove()">
+      </div>
+    </div>
+
+    <div class="glance">
+      <div class="glance__grid">
+          <div class="glance__cell"><div class="glance__k">My role</div><div class="glance__v"><span>Research Assistant: qualitative</span><span>coding, figures &amp; revisions</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Team</div><div class="glance__v"><span>Felicia Tan &amp; Prof. Oded Nov</span><span>NYU Tandon</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Timeline</div><div class="glance__v"><span>2025</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Outcome</div><div class="glance__v"><span>Published at ACM CHI '26</span><span>(Tan &amp; Nov)</span></div></div>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <aside class="cs-toc" aria-label="On this page">
+        <div class="cs-toc__label">On this page</div>
+        <nav>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#questions">Research questions</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#findings">Key findings</a></li>
+            <li><a href="#impact">Impact &amp; design implications</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <article>
+
+        <section class="cs-section" id="overview">
+          <div class="cs-section__num">01</div>
+          <h2 class="cs-section__title">Overview</h2>
+          <p class="cs-lead">Every system makes people wait sometimes. Should the screen show a countdown, a count-up, or nothing at all?</p>
+          <p class="cs-p">Felicia Tan and Prof. Oded Nov at NYU ran an online experiment with <strong>425 participants</strong>. Partway through a visual reasoning task, each participant hit a 10-, 30- or 60-second wait. The wait screen showed either <strong>time remaining</strong> (a countdown), <strong>time elapsed</strong> (a count-up), or <strong>no timer</strong>.</p>
+          <p class="cs-p">As a research assistant, I was <strong>one of two trained coders</strong> who independently coded participants&rsquo; open-ended reflections on how the wait affected them. Our coding reached substantial agreement (Cohen&rsquo;s &kappa; = 0.69&ndash;0.85). I also <strong>made Figures 2 and 3</strong> (the study workflow and the three wait-screen conditions), and helped improve the clarity of the data visualizations and revise the manuscript. Across this paper and a companion study on AI response latency, also at CHI &rsquo;26, I coded about 600 participant responses. I&rsquo;m not a listed author on either.</p>
+        </section>
+
+        <section class="cs-section" id="problem">
+          <div class="cs-section__num">02</div>
+          <h2 class="cs-section__title">The problem</h2>
+          <p class="cs-p">Earlier studies asked how long a wait <em>feels</em>, measured right after it ends. Few looked at what happens next: does the way a wait is shown affect how well people pick their task back up, and how they feel overall? With AI tools that take seconds to respond, that matters more than ever.</p>
+        </section>
+
+        <section class="cs-section" id="questions">
+          <div class="cs-section__num">03</div>
+          <h2 class="cs-section__title">Research questions</h2>
+          <ol class="rq-list">
+            <li class="rq"><span class="rq__k">RQ1</span><span class="rq__q">How do the type of timer and the length of the wait affect performance on the task afterward?</span></li>
+            <li class="rq"><span class="rq__k">RQ2</span><span class="rq__q">How do they affect emotion, mental workload and how long the wait feels?</span></li>
+            <li class="rq"><span class="rq__k">RQ3</span><span class="rq__q">How do participants themselves describe the wait&rsquo;s effect on them? <span style="font-family:var(--font-sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-left:8px">My part</span></span></li>
+          </ol>
+        </section>
+
+        <section class="cs-section" id="approach">
+          <div class="cs-section__num">04</div>
+          <h2 class="cs-section__title">Approach</h2>
+          <div class="steps">
+            <div class="step"><div class="step__n">01</div><div class="step__t">Experiment</div><div class="step__d">425 participants, 3 timer types &times; 3 wait lengths, each person in one condition.</div></div>
+            <div class="step"><div class="step__n">02</div><div class="step__t">Measures</div><div class="step__d">Performance after the wait, NASA-TLX workload, emotion ratings (PAD), and how long the wait felt.</div></div>
+            <div class="step"><div class="step__n">03</div><div class="step__t">Qualitative coding</div><div class="step__d">383 open-ended answers coded with a seven-theme codebook by two independent coders (me and one other). Disagreements were resolved through discussion.</div></div>
+            <div class="step"><div class="step__n">04</div><div class="step__t">Figures &amp; revision</div><div class="step__d">Designed figures showing the study workflow and the wait-screen conditions, and helped clarify the results charts and revise the manuscript.</div></div>
+          </div>
+          <figure class="figure">
+            <div class="figure__frame"><img src="../images/cases/wait-fig1.png" alt="Study workflow (Figure 2 in the paper, which I made). Participants recruited on Prolific completed a visual reasoning task in two 3-minute segments separated by a system-imposed wait, randomly assigned to one of nine conditions (3 temporal feedback modes &amp;times; 3 wait durations), then took a post-task survey." onerror="this.nextElementSibling.hidden=false;this.remove()"><div class="todo" hidden>Figure 2 from the paper.</div></div>
+            <figcaption><b>Fig. 1</b>Study workflow (Figure 2 in the paper, which I made). Participants recruited on Prolific completed a visual reasoning task in two 3-minute segments separated by a system-imposed wait, randomly assigned to one of nine conditions (3 temporal feedback modes &times; 3 wait durations), then took a post-task survey.</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure__frame"><img src="../images/cases/wait-fig2.png" alt="The three wait-screen conditions (Figure 3 in the paper, which I made): (A) no time display, (B) elapsed time, and (C) remaining time." onerror="this.nextElementSibling.hidden=false;this.remove()"><div class="todo" hidden>Export Figure 3 from the paper (the three wait screens) and save it as images/cases/wait-fig2.png.</div></div>
+            <figcaption><b>Fig. 2</b>The three wait-screen conditions (Figure 3 in the paper, which I made): (A) no time display, (B) elapsed time, and (C) remaining time.</figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="findings">
+          <div class="cs-section__num">05</div>
+          <h2 class="cs-section__title">Key findings</h2>
+          <div class="stats">
+            <div class="stat"><div class="stat__v">425</div><div class="stat__l">participants across 9 conditions</div></div>
+            <div class="stat"><div class="stat__v">383</div><div class="stat__l">open-ended answers I coded with another coder</div></div>
+            <div class="stat"><div class="stat__v">0.69&ndash;0.85</div><div class="stat__l">agreement between coders (Cohen&rsquo;s &kappa;) across all seven themes</div></div>
+          </div>
+          <div class="findings">
+            <div class="finding">
+              <div class="finding__k">Insight 01</div>
+              <div><h3 class="finding__t">Countdowns frustrate more than count-ups</h3><p class="finding__d">Showing time remaining made people more frustrated and the wait less pleasant than showing time elapsed.</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 02</div>
+              <div><h3 class="finding__t">No timer makes waits feel longer, and confusing</h3><p class="finding__d">With no timer, waits felt longer, and participants wondered whether the system had stalled: &ldquo;I thought there might have been an issue with the study at first.&rdquo;</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 03</div>
+              <div><h3 class="finding__t">The experience changed, but performance didn&rsquo;t</h3><p class="finding__d">None of these differences in how the wait felt changed how well people did on the task afterward.</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 04</div>
+              <div><h3 class="finding__t">For many people the wait didn&rsquo;t matter, or even helped</h3><p class="finding__d">In the coded answers, the most common theme was <strong>no influence</strong> (34.5%), followed by <strong>getting re-focused on the task</strong> (25.3%) and <strong>a restorative pause</strong> (16.7%). Negative feelings like stress and impatience appeared in 14.9% and peaked with no timer at 30 seconds.</p></div>
+            </div>
+          </div>
+          <blockquote class="pull"><p>I was &lsquo;in the zone&rsquo; and the wait pulled me out of it.</p><cite>Participant, Cognitive Disruption theme</cite></blockquote>
+        </section>
+
+        <section class="cs-section" id="impact">
+          <div class="cs-section__num">06</div>
+          <h2 class="cs-section__title">Impact &amp; design implications</h2>
+          <div class="callouts">
+            <div class="callout"><div class="callout__k">For product designers</div><div class="callout__d"><ul><li>When you know how long a wait will take, a count-up is the least frustrating option.</li><li>Avoid showing nothing during longer waits, since it makes people wonder whether the system is still working.</li><li>When the wait length is unpredictable, skip exact countdowns. Use status messages like &ldquo;still processing&rdquo; instead.</li></ul></div></div>
+            <div class="callout"><div class="callout__k">What I took from it</div><div class="callout__d"><ul><li>Coding with a shared codebook to a measured agreement level.</li><li>Turning a 3 &times; 3 design into charts people can read at a glance.</li><li>How qualitative themes explain what the numbers can&rsquo;t.</li></ul></div></div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="reflection">
+          <div class="cs-section__num">07</div>
+          <h2 class="cs-section__title">Reflection</h2>
+          <p class="cs-p">Coding hundreds of open-ended responses taught me how differently people can experience and interpret the same interaction, with some viewing wait times as frustrating interruptions and others as opportunities to mentally reset. Through qualitative analysis and data visualization, I learned how to translate individual experiences into meaningful patterns that can inform more thoughtful interface design.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <div class="cs-next">
+      <a class="cs-next__link" href="collaborative-regulation.html">
+        <div>
+          <div class="cs-next__k">Next case study · 04</div>
+          <div class="cs-next__t">Detecting <em>socially shared regulation</em> in student teams with LLMs</div>
+        </div>
+        <span class="cs-next__arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__title">Haley <em>Noh</em></div>
+        <a class="footer__email" href="mailto:hhn2113@columbia.edu">hhn2113@columbia.edu</a>
+        <div class="footer__links">
+          <a href="https://www.linkedin.com/in/haley-noh/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="../js/site.js"></script>
+</body>
+</html>

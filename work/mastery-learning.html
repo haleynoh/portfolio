@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulating learners&rsquo; task-selection strategies in mastery learning — Haley Noh</title>
+  <meta name="description" content="Some ways of choosing practice problems waste students&#x27; time. Using simulations built from real data on 261 students, we found which ones, and which system guardrails fix them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__inner">
+        <a class="nav__brand" href="../index.html">Haley Noh</a>
+        <div class="nav__right">
+          <div class="nav__links">
+          <a href="../index.html">Home</a>
+          <a class="is-active" href="../work.html">Work</a>
+          <a href="../research.html">Research</a>
+          </div>
+          <a class="nav__cta" href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="cs-hero">
+      <a class="cs-back" href="../work.html">&larr; All work</a>
+      <div class="cs-hero__kicker">
+        <span class="tag">EDM '26</span>
+        <span class="eyebrow eyebrow--accent">Case study 01</span>
+        <span class="eyebrow">Learning Science · Simulation · 2025–26</span>
+      </div>
+      <h1 class="cs-hero__title">Simulating learners&rsquo; <em>task-selection</em> strategies in mastery learning</h1>
+      <p class="cs-hero__sub">Intelligent tutoring systems increasingly provide more learner autonomy by letting students choose what to practice. We built a simulation, grounded in real student data, to find which choice strategies waste learners' time, and which system guardrails fix them without taking choice away.</p>
+        <div class="cs-links"><a class="btn" href="../papers/edm26.pdf" target="_blank" rel="noopener">Read the paper &rarr;</a><a class="btn btn--ghost" href="https://arxiv.org/abs/2605.21613" target="_blank" rel="noopener">arXiv</a><a class="btn btn--ghost" href="https://doi.org/10.5281/zenodo.21039887" target="_blank" rel="noopener">DOI</a></div>
+    </header>
+
+    <div class="cs-cover">
+      <div class="cs-cover__frame">
+        <img src="../images/cases/mastery-cover.jpg" alt="Abstract illustration of four rising blue bars" onerror="this.remove()">
+      </div>
+    </div>
+
+    <div class="glance">
+      <div class="glance__grid">
+          <div class="glance__cell"><div class="glance__k">Role</div><div class="glance__v"><span>First author</span><span>NSF REU research intern</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Team</div><div class="glance__v"><span>Aarna Chowdhary, Jeroen Ooge,</span><span>Vincent Aleven, Conrad Borchers</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Timeline</div><div class="glance__v"><span>May – Aug 2025 at CMU HCII</span><span>Published 2026</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Outcome</div><div class="glance__v"><span>Paper at EDM '26</span><span>Presented at Festival of Learning</span></div></div>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <aside class="cs-toc" aria-label="On this page">
+        <div class="cs-toc__label">On this page</div>
+        <nav>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#questions">Research question</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#findings">Key findings</a></li>
+            <li><a href="#impact">Impact &amp; design implications</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <article>
+
+        <section class="cs-section" id="overview">
+          <div class="cs-section__num">01</div>
+          <h2 class="cs-section__title">Overview</h2>
+          <p class="cs-lead">Letting students choose their own practice is motivating. But some ways of choosing quietly waste their time.</p>
+          <p class="cs-p">Many intelligent tutoring systems use <strong>mastery learning</strong>: students keep practicing a skill until the system estimates they&rsquo;ve mastered it. More and more of these systems also let learners choose <em>which</em> skill to practice next, because choice boosts motivation, engagement and reflection.</p>
+          <p class="cs-p">But learners choose in very different ways, and some of those ways don&rsquo;t fit how mastery learning works. During my NSF research internship at Carnegie Mellon&rsquo;s HCII, working with Conrad Borchers and Prof. Vincent Aleven, we built a simulation to find out <strong>which choice strategies lead to inefficient learning, and which system guardrails fix them</strong>. This became my first first-author paper, published at EDM &rsquo;26.</p>
+          <p class="cs-p"><strong>My role:</strong> I designed the learner strategies, grounded in prior literature, and the system constraint conditions for the simulation study. I also analyzed the results, wrote the manuscript, and first shared the findings at the CMU HCII poster session.</p>
+        </section>
+
+        <section class="cs-section" id="problem">
+          <div class="cs-section__num">02</div>
+          <h2 class="cs-section__title">The problem</h2>
+          <p class="cs-p">Research shows that learners use different strategies for choosing practice. Some target their weakest skills, some stick to what they&rsquo;re good at, some mix skills up (interleaving), and some practice one skill until it&rsquo;s done (blocking). Some of these strategies lead to <strong>overpractice</strong>: solving problems on skills the learner has already mastered.</p>
+          <p class="cs-p">Designers can add guardrails, for example limiting which skills are available to choose from. But testing those guardrails in real classrooms is slow and expensive.</p>
+          <blockquote class="pull"><p>Which learners need guardrails, and which are better left to choose freely?</p><cite>The design question</cite></blockquote>
+        </section>
+
+        <section class="cs-section" id="questions">
+          <div class="cs-section__num">03</div>
+          <h2 class="cs-section__title">Research question</h2>
+          <ol class="rq-list">
+            <li class="rq"><span class="rq__k">RQ1</span><span class="rq__q">How do different learner task-selection strategies, combined with system constraints, affect the efficiency of mastery-based learning?</span></li>
+          </ol>
+        </section>
+
+        <section class="cs-section" id="approach">
+          <div class="cs-section__num">04</div>
+          <h2 class="cs-section__title">Approach</h2>
+          <p class="cs-p">Instead of running costly classroom trials, we simulated learners using models fit to <strong>real interaction data from 261 students</strong> in two math tutors with different problem structures: equation solving (58 problems, 10 skills) and graph interpretation (31 problems, 13 skills). Simulation lets us test design choices before deployment, without exposing real students to suboptimal learning conditions.</p>
+          <div class="steps">
+            <div class="step"><div class="step__n">01</div><div class="step__t">Ground in real data</div><div class="step__d">Fit two standard learner models to the student logs: AFM for step-level performance and BKT for how mastery grows over time.</div></div>
+            <div class="step"><div class="step__n">02</div><div class="step__t">Simulate 8 strategies</div><div class="step__d">Weakness Targeting, Strength Targeting, Interleaving, Blocking, Random, plus three outcome-based strategies, including a risk-averse one.</div></div>
+            <div class="step"><div class="step__n">03</div><div class="step__t">Add guardrails</div><div class="step__d">Skill choices limited to skills closer to (or further from) mastery, and problem selection biased toward easier or harder problems.</div></div>
+            <div class="step"><div class="step__n">04</div><div class="step__t">Measure overpractice</div><div class="step__d">1,000 simulated learners per condition, comparing practice spent on already-mastered skills.</div></div>
+          </div>
+          <figure class="figure">
+            <div class="figure__frame"><img src="../images/cases/mastery-fig1.png" alt="The simulation pipeline. Starting from open-source learner data, each simulated learner&amp;rsquo;s mastery is estimated (plus expected outcomes for outcome-informed strategies), skill- and problem-selection constraints narrow the options, a skill and problem are chosen, performance is simulated, and mastery is updated." onerror="this.nextElementSibling.hidden=false;this.remove()"><div class="todo" hidden>Export Figure 1 from the paper (Simulation Methodology Summary) and save it as images/cases/mastery-fig1.png.</div></div>
+            <figcaption><b>Fig. 1</b>The simulation pipeline. Starting from open-source learner data, each simulated learner&rsquo;s mastery is estimated (plus expected outcomes for outcome-informed strategies), skill- and problem-selection constraints narrow the options, a skill and problem are chosen, performance is simulated, and mastery is updated.</figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="findings">
+          <div class="cs-section__num">05</div>
+          <h2 class="cs-section__title">Key findings</h2>
+          <div class="stats">
+            <div class="stat"><div class="stat__v">261</div><div class="stat__l">real students&rsquo; data grounding the simulation</div></div>
+            <div class="stat"><div class="stat__v">17&times;</div><div class="stat__l">more overpractice from the risk-averse strategy than the average of the other strategies</div></div>
+            <div class="stat"><div class="stat__v">30 &rarr; 1.8</div><div class="stat__l">average overpractice after adding one targeted guardrail</div></div>
+          </div>
+          <div class="findings">
+            <div class="finding">
+              <div class="finding__k">Insight 01</div>
+              <div><h3 class="finding__t">Risk-averse learners overpractice by a wide margin</h3><p class="finding__d">Learners who avoid possible setbacks keep choosing skills they&rsquo;re already good at. This strategy (Minimize Worst-Case Loss) led to <strong>30.3 extra practice opportunities</strong> in equation solving and 28.9 in graph interpretation. The other seven strategies averaged 1.7 and 3.2.</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 02</div>
+              <div><h3 class="finding__t">Targeting weaknesses is the most efficient</h3><p class="finding__d">Prioritizing the least-mastered skills produced the least overpractice (1.26 opportunities in equation solving), together with choosing the skill with the largest expected gain (1.29).</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 03</div>
+              <div><h3 class="finding__t">One guardrail fixes the problem where it exists</h3><p class="finding__d">Limiting choices to skills close to mastery cut the risk-averse strategy&rsquo;s overpractice from 30.3 to 1.8 in equation solving and from 28.9 to 3.2 in graph interpretation. Both were large effects (Cohen&rsquo;s d &asymp; 1.9). Favoring harder problems worked almost as well (30.3 &rarr; 2.0).</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 04</div>
+              <div><h3 class="finding__t">Learners who already choose well are unaffected</h3><p class="finding__d">The same guardrails barely changed outcomes for Weakness Targeting, Interleaving, Blocking or Strength Targeting. Guardrails only need to apply to the learners who need them, so everyone else can keep their full choice.</p></div>
+            </div>
+          </div>
+          <figure class="figure">
+            <div class="figure__frame"><img src="../images/cases/mastery-fig2.png" alt="Baseline overpractice by strategy in both math tutors. The risk-averse strategy (MWL) stands far above the rest." onerror="this.nextElementSibling.hidden=false;this.remove()"><div class="todo" hidden>Export Figure 2 from the paper and save it as images/cases/mastery-fig2.png.</div></div>
+            <figcaption><b>Fig. 2</b>Baseline overpractice by strategy in both math tutors. The risk-averse strategy (MWL) stands far above the rest.</figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section" id="impact">
+          <div class="cs-section__num">06</div>
+          <h2 class="cs-section__title">Impact &amp; design implications</h2>
+          <div class="callouts">
+            <div class="callout"><div class="callout__k">For learning-tool designers</div><div class="callout__d"><ul><li>Don&rsquo;t apply the same restrictions to every learner. Target the strategies that cause overpractice.</li><li>Narrow choices rather than removing them, so learners keep their sense of control.</li><li>Test guardrails in simulation before a classroom trial.</li></ul></div></div>
+            <div class="callout"><div class="callout__k">For research</div><div class="callout__d"><ul><li>A reusable, open-source framework for testing tutor designs before deployment.</li><li>The patterns held across two math tutors with different problem structures.</li><li>An open question: do students notice these guardrails, and does that affect their motivation?</li></ul></div></div>
+          </div>
+          <p class="cs-p">The paper was published at the International Conference on Educational Data Mining (EDM &rsquo;26). I presented it at the Festival of Learning in June 2026.</p>
+        </section>
+
+        <section class="cs-section" id="reflection">
+          <div class="cs-section__num">07</div>
+          <h2 class="cs-section__title">Reflection</h2>
+          <p class="cs-p">I was surprised by how much overpractice resulted from risk-averse task selection, and how effectively small changes to the tutoring system reduced it. Next, I&rsquo;d love to explore whether these interventions work as well with real students, and how they affect students&rsquo; motivation and sense of control over their learning.</p>
+          <p class="cs-p">Leading my first paper taught me how to turn a research question into meaningful findings, while recognizing the limits of those findings and how they can inform future research.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <div class="cs-next">
+      <a class="cs-next__link" href="nail-geometry.html">
+        <div>
+          <div class="cs-next__k">Next case study · 02</div>
+          <div class="cs-next__t">Investigating variation in human <em>nail geometry</em></div>
+        </div>
+        <span class="cs-next__arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__title">Haley <em>Noh</em></div>
+        <a class="footer__email" href="mailto:hhn2113@columbia.edu">hhn2113@columbia.edu</a>
+        <div class="footer__links">
+          <a href="https://www.linkedin.com/in/haley-noh/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="../js/site.js"></script>
+</body>
+</html>

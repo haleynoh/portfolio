@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-blue">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detecting socially shared regulation in student teams with LLMs — Haley Noh</title>
+  <meta name="description" content="Combining student conversations, activity logs and LLM summaries to automatically detect how teams plan, act and reflect together. I transcribed the student sessions and contributed to the XAI writing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__inner">
+        <a class="nav__brand" href="../index.html">Haley Noh</a>
+        <div class="nav__right">
+          <div class="nav__links">
+          <a href="../index.html">Home</a>
+          <a class="is-active" href="../work.html">Work</a>
+          <a href="../research.html">Research</a>
+          </div>
+          <a class="nav__cta" href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="cs-hero">
+      <a class="cs-back" href="../work.html">&larr; All work</a>
+      <div class="cs-hero__kicker">
+        <span class="tag">LAK '26</span>
+        <span class="eyebrow eyebrow--accent">Case study 04</span>
+        <span class="eyebrow">Learning Analytics · LLMs · 2025–26</span>
+      </div>
+      <h1 class="cs-hero__title">Detecting <em>socially shared regulation</em> in student teams with LLMs</h1>
+      <p class="cs-hero__sub">When students build a model together, how they plan, monitor and reflect as a team shapes what they learn. This project tested whether AI models can detect those behaviors automatically, so teachers could see them as they happen.</p>
+        <div class="cs-links"><a class="btn" href="https://doi.org/10.1145/3785022.3785083" target="_blank" rel="noopener">Read the paper &rarr;</a></div>
+    </header>
+
+    <div class="cs-cover">
+      <div class="cs-cover__frame">
+        <img src="../images/cases/ssrl-cover.jpg" alt="" onerror="this.remove()">
+      </div>
+    </div>
+
+    <div class="glance">
+      <div class="glance__grid">
+          <div class="glance__cell"><div class="glance__k">Role</div><div class="glance__v"><span>Co-author: transcription</span><span>&amp; XAI manuscript writing</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Team</div><div class="glance__v"><span>Jiayi Zhang, Conrad Borchers, Gautam</span><span>Biswas, et al. (Penn, CMU, Vanderbilt)</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Timeline</div><div class="glance__v"><span>2025 – 2026</span></div></div>
+          <div class="glance__cell"><div class="glance__k">Outcome</div><div class="glance__v"><span>Paper at LAK '26</span></div></div>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <aside class="cs-toc" aria-label="On this page">
+        <div class="cs-toc__label">On this page</div>
+        <nav>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#findings">Key findings</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <article>
+
+        <section class="cs-section" id="overview">
+          <div class="cs-section__num">01</div>
+          <h2 class="cs-section__title">Overview</h2>
+          <p class="cs-lead">Good teamwork isn&rsquo;t only about what a group knows. It&rsquo;s about how they steer together.</p>
+          <p class="cs-p"><strong>Socially shared regulation of learning</strong> describes how a group plans, monitors, acts and reflects together. Spotting it normally means a researcher hand-codes hours of conversation, which can&rsquo;t scale to a real classroom.</p>
+          <p class="cs-p">This project tested whether AI models can detect these behaviors automatically, using pairs of high school students building a physics simulation in C2STEM, a block-based coding environment. It was led by Jiayi Zhang with collaborators at Penn, Carnegie Mellon and Vanderbilt, and published at LAK &rsquo;26.</p>
+          <p class="cs-p">My part: I <strong>transcribed all of the recorded student sessions</strong> (12 in total), the conversation data the models learned from, and <strong>contributed to the explainable AI (XAI) portion of the manuscript</strong>.</p>
+        </section>
+
+        <section class="cs-section" id="problem">
+          <div class="cs-section__num">02</div>
+          <h2 class="cs-section__title">The problem</h2>
+          <p class="cs-p">Conversation alone is often ambiguous. &ldquo;Put that block there&rdquo; means little without knowing what&rsquo;s on screen. Activity logs alone miss the thinking behind the actions. Teachers need both, at scale, to give timely feedback to student teams.</p>
+        </section>
+
+        <section class="cs-section" id="approach">
+          <div class="cs-section__num">03</div>
+          <h2 class="cs-section__title">Approach</h2>
+          <div class="steps">
+            <div class="step"><div class="step__n">01</div><div class="step__t">Collect</div><div class="step__d">36 high school students working in pairs. About 189 hours of conversation, 5,575 utterances and 4,893 logged actions.</div></div>
+            <div class="step"><div class="step__n">02</div><div class="step__t">Align &amp; segment</div><div class="step__d">Lined up what students said with what they did, and split sessions by which part of the model they were working on.</div></div>
+            <div class="step"><div class="step__n">03</div><div class="step__t">Summarize with an LLM</div><div class="step__d">GPT-3.5 wrote a task-aware summary of each of the 394 segments. Researchers checked every summary by hand.</div></div>
+            <div class="step"><div class="step__n">04</div><div class="step__t">Train &amp; compare</div><div class="step__d">Trained models on text only, text with surrounding context, logs only, and combinations, evaluated with cross-validation (ROC AUC).</div></div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="findings">
+          <div class="cs-section__num">04</div>
+          <h2 class="cs-section__title">Key findings</h2>
+          <div class="findings">
+            <div class="finding">
+              <div class="finding__k">Insight 01</div>
+              <div><h3 class="finding__t">Conversation is the strongest signal</h3><p class="finding__d">Models trained on text alone performed best on average (AUC 0.65). They were especially good at off-topic talk (0.82) and at moments where students planned and acted at the same time (0.73).</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 02</div>
+              <div><h3 class="finding__t">Context helps with planning</h3><p class="finding__d">Adding the surrounding conversation raised planning detection from 0.50 to 0.67. Plans often unfold over several exchanges.</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 03</div>
+              <div><h3 class="finding__t">Logs help with reflection</h3><p class="finding__d">Reflection was detected better when activity logs were included (0.59), because students often reflect by running and inspecting their model rather than talking about it.</p></div>
+            </div>
+            <div class="finding">
+              <div class="finding__k">Insight 04</div>
+              <div><h3 class="finding__t">Teachers want the combined view</h3><p class="finding__d">Three of four experienced teachers said the detected behaviors matched what they saw. They valued combining conversation and actions, and asked for a dashboard or timeline view.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="impact">
+          <div class="cs-section__num">05</div>
+          <h2 class="cs-section__title">Impact</h2>
+          <div class="callouts">
+            <div class="callout"><div class="callout__k">What it enables</div><div class="callout__d">Scalable, near-real-time insight into how student teams work together, so teachers can step in sooner.</div></div>
+            <div class="callout"><div class="callout__k">Limits</div><div class="callout__d">Accuracy still has room to improve, and the models were trained on a single task in one learning environment. They need testing on other tasks and student groups.</div></div>
+          </div>
+        </section>
+
+        <section class="cs-section" id="reflection">
+          <div class="cs-section__num">06</div>
+          <h2 class="cs-section__title">Reflection</h2>
+          <p class="cs-p">Transcribing student conversations gave me a closer look at how students communicate, collaborate, and navigate challenges together, while showing me how easily meaning can be lost without context. Contributing to the explainable AI (XAI) portion of the manuscript also deepened my understanding of why making AI predictions interpretable is essential when designing tools that support educators and students.</p>
+        </section>
+
+      </article>
+    </div>
+
+    <div class="cs-next">
+      <a class="cs-next__link" href="mastery-learning.html">
+        <div>
+          <div class="cs-next__k">Next case study · 01</div>
+          <div class="cs-next__t">Simulating learners&rsquo; <em>task-selection</em> strategies in mastery learning</div>
+        </div>
+        <span class="cs-next__arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__title">Haley <em>Noh</em></div>
+        <a class="footer__email" href="mailto:hhn2113@columbia.edu">hhn2113@columbia.edu</a>
+        <div class="footer__links">
+          <a href="https://www.linkedin.com/in/haley-noh/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="../papers/Haley-Noh-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="../js/site.js"></script>
+</body>
+</html>
